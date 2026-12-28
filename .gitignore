@@ -1,0 +1,8 @@
+node_modules/
+main.js
+
+# Never publish these: keys, the plugin's own settings, and what someone sent from their vault.
+.env*
+data.json
+send-*.json
+.DS_Store

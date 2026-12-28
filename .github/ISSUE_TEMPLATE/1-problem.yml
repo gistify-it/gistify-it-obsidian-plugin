@@ -1,0 +1,43 @@
+name: Something isn't working
+description: Tell us what went wrong, and we'll look into it.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Anyone can read this. Please leave out anything private from your notes.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: A picture or a short recording helps. You can drag one in. Check that nothing private shows.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen too?
+      placeholder: |
+        1. Right-click a note
+        2. Choose Send to Gistify It
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: What are you using?
+      options:
+        - Mac
+        - Windows
+        - Phone or tablet
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Which versions?
+      description: "In Obsidian, see Settings, General, and Settings, Community plugins. In Gistify It, choose About Gistify It in the menus."
+      placeholder: Obsidian 1.16, plugin 1.0.0, Gistify It 1.0.0
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+{
+  "id": "gistify-it",
+  "name": "Gistify It",
+  "version": "1.0.0",
+  "minAppVersion": "1.10.0",
+  "description": "Send a note, a passage, a PDF or a link to Gistify It, a desktop app for Mac and Windows that turns it into a clear, structured note. A note made from one of yours can link back to it. Needs an account. Free to start.",
+  "author": "Gistify It",
+  "authorUrl": "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin",
+  "isDesktopOnly": false
+}
