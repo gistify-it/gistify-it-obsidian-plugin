@@ -5,11 +5,12 @@
   "description": "The Gistify It plugin for Obsidian",
   "type": "module",
   "scripts": {
-    "build": "bun build src/main.ts --outfile main.js --format cjs --target browser --external obsidian --banner '/* Source, under the Mozilla Public License 2.0: https://github.com/gistify-it/gistify-it-obsidian-plugin */'",
+    "build": "esbuild src/main.ts --bundle --outfile=main.js --format=cjs --platform=browser --target=es2022 --external:obsidian --banner:js='/* Source, under the Mozilla Public License 2.0: https://github.com/gistify-it/gistify-it-obsidian-plugin */'",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "obsidian": "1.16.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
