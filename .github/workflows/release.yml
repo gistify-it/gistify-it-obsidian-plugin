@@ -33,8 +33,9 @@ jobs:
       # The licence asks that the built file says where its source is.
       - run: bun run build --banner "/* Source, under the Mozilla Public License 2.0 - $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME */"
 
-      # Proof that these files were built here, from this code.
+      # Proof that these files were built here, from this code. GitHub keeps it only for a public repository.
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        if: ${{ !github.event.repository.private }}
         with:
           subject-path: |
             main.js

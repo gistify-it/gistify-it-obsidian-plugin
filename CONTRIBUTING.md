@@ -33,7 +33,7 @@ It's a small bridge between Obsidian and the Gistify It app, and the app does th
 
 ## The licence
 
-The code is under the [Mozilla Public License 2.0](LICENSE), and so is any change you send. The logo isn't: it's in `src/mark.ts` and `images/`. Your work stays yours, and everyone can use it on the same terms.
+The code is under the [Mozilla Public License 2.0](LICENSE), and so is any change you send. The logo and pictures aren't: they're in `src/mark.ts` and `images/`. Your work stays yours, and everyone can use it on the same terms.
 
 ## The name and logo
 
