@@ -8,7 +8,7 @@ You need the app and an account. It's free to start, and you don't need an AI ke
 
 [Get the app at gistify-it.ai](https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin)
 
-![Right-clicking a meeting note in Obsidian and choosing Send to Gistify It](images/send.jpg)
+![Right-clicking a rough note in Obsidian and choosing Send to Gistify It](images/send.jpg)
 
 ## Install it
 
