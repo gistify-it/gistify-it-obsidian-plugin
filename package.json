@@ -5,7 +5,7 @@
   "description": "The Gistify It plugin for Obsidian",
   "type": "module",
   "scripts": {
-    "build": "bun build src/main.ts --outfile main.js --format cjs --target browser --external obsidian",
+    "build": "bun build src/main.ts --outfile main.js --format cjs --target browser --external obsidian --banner '/* Source, under the Mozilla Public License 2.0: https://github.com/gistify-it/gistify-it-obsidian-plugin */'",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
