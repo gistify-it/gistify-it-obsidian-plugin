@@ -30,8 +30,8 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
 
-      # The licence asks that the built file says where its source is.
-      - run: bun run build --banner "/* Source, under the Mozilla Public License 2.0 - $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME */"
+      # The same build a contributor and Obsidian's own check run, so the files match. Its first line says where the source is, as the licence asks.
+      - run: bun run build
 
       # Proof that these files were built here, from this code. GitHub keeps it only for a public repository.
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
