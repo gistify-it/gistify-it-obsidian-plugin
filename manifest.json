@@ -1,9 +1,9 @@
 {
   "id": "gistify-it",
   "name": "Gistify It",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.10.0",
-  "description": "Turn notes, PDFs and links into clear summaries and structured notes with AI, linked back to yours. Needs the Gistify It app for Mac or Windows and an account. Free to start.",
+  "description": "Companion to the Gistify It desktop app: send it notes, PDFs and links, and it turns them into clear summaries with AI. Won't work without the app (Mac or Windows) and an account. Free to start.",
   "author": "Gistify It",
   "authorUrl": "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin",
   "isDesktopOnly": false
