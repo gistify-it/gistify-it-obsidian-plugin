@@ -6,13 +6,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FOLDER, load } from "./app";
 import { Notice } from "./obsidian";
 
-const SENT = "On its way to Gistify It. If Obsidian asks, choose Open Link.";
+const SENT =
+  "On its way to the Gistify It app. If Obsidian asks, choose Open Link. Don't have the app yet? This plugin needs it. Get it at gistify-it.ai.";
 const LATE =
-  "Not in Gistify It yet? If Obsidian is still asking, choose Open Link. If the app is open, look there first. Otherwise, send it again. To get or update the app, go to gistify-it.ai.";
+  "Not in the Gistify It app yet? This plugin needs the app to work. Get it or update it at gistify-it.ai. If Obsidian is still asking, choose Open Link. If the app is open, look there first. Otherwise, send it again.";
 const NOT_SENT = "This didn't send, and your note hasn't changed. Try again in a moment.";
 const NOTHING = "There's nothing to send yet. Write or select some text, then send it again.";
 const SWITCH = "To send just this part, switch to Editing view, select it again, then send it.";
 const CLICK = "To send just this part, click it once, select the words again, then send it.";
+
+const SITE = { text: "gistify-it.ai", href: "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin" };
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -43,14 +46,18 @@ describe("after a Send", () => {
     expect(Notice.showing()[0].duration).toBe(0);
   });
 
+  it("says at once that the plugin needs the app, and links to it", async () => {
+    await sent();
+    expect(Notice.words()[0]).toContain("This plugin needs it.");
+    expect(Notice.showing()[0].links).toEqual([SITE]);
+  });
+
   it("asks at 15 seconds, with the address as a tagged link", async () => {
     await sent();
     await after(15_000);
     expect(Notice.words()).toEqual([LATE]);
     expect(Notice.showing()[0].duration).toBe(0);
-    expect(Notice.showing()[0].links).toEqual([
-      { text: "gistify-it.ai", href: "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin" },
-    ]);
+    expect(Notice.showing()[0].links).toEqual([SITE]);
   });
 
   it("takes the question away when the app picks the file up late", async () => {

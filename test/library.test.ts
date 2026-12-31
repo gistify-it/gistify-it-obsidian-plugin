@@ -10,7 +10,8 @@ import { Notice, Platform, TFile } from "./obsidian";
 const NAME = "Gistify It library.base";
 const BASES_OFF =
   "Your library needs Bases, a part of Obsidian that's turned off. Turn it on in Settings, under Core plugins, then open your library again.";
-const NO_NOTES = "Your library is empty for now. Save a note from Gistify It into this vault, then open your library again.";
+const NO_NOTES =
+  "Your library is empty for now. It shows the notes you make with the Gistify It app on a Mac or Windows computer. Get the app at gistify-it.ai, save a note from it into this vault, then open your library again.";
 const NOT_MADE = "Your library couldn't be made. Try again in a moment.";
 
 beforeEach(() => void Object.assign(Platform, { isDesktopApp: true, isMacOS: true, isWin: false }));
@@ -110,5 +111,12 @@ describe("when the library can't open", () => {
     expect(Notice.words()).toEqual([message]);
     expect(made).toEqual([]);
     expect(opened).toEqual([]);
+  });
+
+  it("links to the app when there are no notes, and leaves time to choose it", async () => {
+    await openLibrary({ files: {} });
+    const [{ links, duration }] = Notice.showing();
+    expect(links).toEqual([{ text: "gistify-it.ai", href: "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin" }]);
+    expect(duration).toBe(20_000);
   });
 });
