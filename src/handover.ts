@@ -5,6 +5,7 @@
 // How a Send gets to the app: one small file in the plugin's folder, and a link
 // that names it. The app deleting the file is the only answer it gets.
 import { type DataAdapter, type FileSystemAdapter, getFrontMatterInfo, normalizePath, Notice, type Plugin } from "obsidian";
+import { withSite } from "./site";
 
 export type Handover =
   | { v: 1; kind: "note" | "passage"; path: string; text: string }
@@ -23,21 +24,19 @@ const NEW_BLOCK = /^ {0,3}(?:#{1,6}\s|[-*+]\s|1[.)]\s|```|~~~|\$\$|<|(?:[-*_][ \
 /** Whether this line, with no > of its own, is past the quote above it rather than carrying it on. */
 const endsQuote = (line: string, above = "") => !QUOTE.test(line) && (NEW_BLOCK.test(line) || !above.replace(QUOTE, "").trim());
 
-const SENT = "On its way to Gistify It. If Obsidian asks, choose Open Link.";
 export const NOT_SENT = "This didn't send, and your note hasn't changed. Try again in a moment.";
 const NOTHING_YET = "There's nothing to send yet. Write or select some text, then send it again.";
 export const SWITCH_TO_EDITING = "To send just this part, switch to Editing view, select it again, then send it.";
 export const CLICK_IT_FIRST = "To send just this part, click it once, select the words again, then send it.";
-const SITE = "https://gistify-it.ai/?utm_source=obsidian&utm_medium=plugin&utm_campaign=obsidian-plugin";
+
+const onItsWay = () =>
+  withSite("On its way to the Gistify It app. If Obsidian asks, choose Open Link. Don't have the app yet? This plugin needs it. Get it at ", ".");
 
 const notYet = () =>
-  createFragment((words) => {
-    words.appendText(
-      "Not in Gistify It yet? If Obsidian is still asking, choose Open Link. If the app is open, look there first. Otherwise, send it again. To get or update the app, go to ",
-    );
-    words.createEl("a", { text: "gistify-it.ai", href: SITE, attr: { target: "_blank", rel: "noopener" } });
-    words.appendText(".");
-  });
+  withSite(
+    "Not in the Gistify It app yet? This plugin needs the app to work. Get it or update it at ",
+    ". If Obsidian is still asking, choose Open Link. If the app is open, look there first. Otherwise, send it again.",
+  );
 
 export function webLink(text: string): string | null {
   const link = text.trim();
@@ -142,7 +141,7 @@ export class Sender {
       this.say(NOT_SENT);
       return;
     }
-    const sent = this.say(SENT, 0);
+    const sent = this.say(onItsWay(), 0);
     window.open(link);
     this.watch(file, sent);
   }

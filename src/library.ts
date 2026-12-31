@@ -5,12 +5,17 @@
 // "Open library": open the Bases file of every saved note, or once make it.
 // One that exists belongs to the person and is never written to.
 import { type App, getAllTags, Notice, type TFile } from "obsidian";
+import { withSite } from "./site";
 
 const NAME = "Gistify It library.base";
 
 const BASES_OFF =
   "Your library needs Bases, a part of Obsidian that's turned off. Turn it on in Settings, under Core plugins, then open your library again.";
-const NO_NOTES = "Your library is empty for now. Save a note from Gistify It into this vault, then open your library again.";
+const noNotes = () =>
+  withSite(
+    "Your library is empty for now. It shows the notes you make with the Gistify It app on a Mac or Windows computer. Get the app at ",
+    ", save a note from it into this vault, then open your library again.",
+  );
 const NOT_MADE = "Your library couldn't be made. Try again in a moment.";
 
 export const LIBRARY = `filters:
@@ -95,7 +100,7 @@ export async function openLibrary(app: App): Promise<void> {
   if (basesOff(app)) return void new Notice(BASES_OFF, 10_000);
   let file = existing(app);
   if (!file) {
-    if (!hasNotes(app)) return void new Notice(NO_NOTES, 10_000);
+    if (!hasNotes(app)) return void new Notice(noNotes(), 20_000);
     try {
       file = await app.vault.create(NAME, LIBRARY);
     } catch {

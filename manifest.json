@@ -1,7 +1,7 @@
 {
   "id": "gistify-it",
   "name": "Gistify It",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersion": "1.10.0",
   "description": "Companion to the Gistify It desktop app: send it notes, PDFs and links, and it turns them into clear summaries with AI. Won't work without the app (Mac or Windows) and an account. Free to start.",
   "author": "Gistify It",
